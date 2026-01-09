@@ -1,0 +1,47 @@
+﻿@model viewmodel
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<h1>All Employees</h1>
+
+<table class="table table-bordered">
+    <tr class="table-dark">
+        <th>Employee Name</th>
+        <th>Employee Salary</th>
+        <th>Department Id</th>
+    </tr>
+
+    @foreach (var item in Model.employees)
+    {
+        <tr>
+            <td>@item.Name</td>
+            <td>@item.Salary</td>
+            <td>@item.DeptId</td>
+        </tr>
+    }
+</table>
+<h1> Department List</h1>
+<table class="table table-bordered ">
+    <tr class="table-dark">
+        <th>Department Name </th>
+    </tr>
+    @{
+        foreach (var item in Model.department)
+        {
+            <tr>
+                <td>@item.DeptName </td>
+            </tr>
+        }
+    }
+</table>
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
